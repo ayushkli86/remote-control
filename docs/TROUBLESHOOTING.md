@@ -28,6 +28,16 @@
 
 ## Host or helper stops often
 
+The host and wake helper write to the same log file, `host.log`, alongside
+`pairing.json` in the application data directory:
+
+- Windows: `%LOCALAPPDATA%\RemoteControl\host.log`
+- Linux/macOS: `$XDG_CONFIG_HOME/remotecontrol/host.log` (or
+  `~/.config/remotecontrol/host.log` when `XDG_CONFIG_HOME` is not set)
+
+There is no separate `helper.log`; helper messages are recorded in `host.log`
+too. If `RC_PAIRING_FILE` is set, `host.log` is placed alongside that file.
+
 The Startup shortcut starts the host and the wake helper at login. It does not
 restart them if they stop. The most common cause is that Windows went to sleep,
 or that nobody logged in to Windows. Use the two optional steps below if the
