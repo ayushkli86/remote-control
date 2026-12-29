@@ -2,6 +2,7 @@
 
 ## 0.9.0 — unreleased
 
+- **Tray tooltip shows the app version (#117):** the Windows tray tooltip now includes the installed RemoteControl version alongside its current state and connected-client count.
 - **QR scan clears old optional fields:** a scan for a new laptop (new host id) now clears Tailscale, relay, room and the LAN fallback box, so values from the last laptop do not stay. A scan for a saved laptop loads its saved values. Checked on a real phone.
 - **Find on Wi-Fi clears old optional fields:** when **Find laptop on this Wi-Fi** picks a laptop that is not saved, the Tailscale, relay, room and LAN fallback fields from the last laptop are now cleared. Saved laptops still load their saved values.
 - **Error messages say what to do next (#92):** phone and host errors now add one short next step, for example "Not connected yet. Wait for the laptop screen, then try again." and the helper port errors on the laptop.
