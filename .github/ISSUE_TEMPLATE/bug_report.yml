@@ -7,6 +7,26 @@ body:
       value: |
         Do not report security problems here. See [SECURITY.md](https://github.com/gaurav09x/remote-control/blob/main/SECURITY.md).
 
+        You can use **Copy info** at the end of the session keyboard row (after F1–F12) to copy a diagnostic block. Example:
+
+        ```text
+        App: 0.8.0
+        Android: 14 (API 34)
+        Phone: Example Pixel
+        Host: 192.0.2.7:47800
+        Ping: 12.3 ms
+        FPS: 59.9
+        Bitrate: 5012.0 kbps
+        Dropped frames: 7
+        Decode p50: 4.3 ms
+        E2E p50: 38.6 ms
+        Input lost: 1
+        Keyframes: 8
+        Decoder errors: 2
+        ```
+
+        This is an illustrative example, not a real device. Before posting your own block, remove private addresses, host identifiers, and any other sensitive details.
+
   - type: input
     id: version
     attributes:
