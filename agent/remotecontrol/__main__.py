@@ -17,6 +17,8 @@ import sys
 import threading
 import time
 
+from . import __version__
+
 from .beacon import lan_mac
 from .capture import MonitorError
 from .client import PhoneClient
@@ -436,6 +438,7 @@ def cmd_relay(args) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="remotecontrol")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     h = sub.add_parser("host", help="run the laptop agent")
