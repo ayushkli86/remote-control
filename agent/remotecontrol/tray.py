@@ -9,6 +9,8 @@ from __future__ import annotations
 import sys
 import threading
 
+from . import __version__
+
 # Stock Windows icons (LoadIconW with an IDI_* resource id).
 ICON_STOPPED = 32513  # IDI_ERROR
 ICON_RUNNING = 32512  # IDI_APPLICATION
@@ -35,15 +37,17 @@ def icon_for_state(state: str) -> int:
 
 
 def tooltip_for_state(state: str, clients: int = 0) -> str:
-    """Short tooltip text for a tray state name."""
+    """Short tray tooltip with the installed app version and live state."""
     if state == "stopped":
-        return "RemoteControl: stopped"
-    if state == "paused":
-        return "RemoteControl: paused"
-    if state == "connected":
+        detail = "stopped"
+    elif state == "paused":
+        detail = "paused"
+    elif state == "connected":
         noun = "client" if clients == 1 else "clients"
-        return f"RemoteControl: connected ({clients} {noun})"
-    return "RemoteControl: running"
+        detail = f"connected ({clients} {noun})"
+    else:
+        detail = "running"
+    return f"RemoteControl {__version__}: {detail}"
 
 
 def host_clients(host) -> int:
