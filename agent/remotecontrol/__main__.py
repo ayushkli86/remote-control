@@ -436,6 +436,8 @@ def cmd_relay(args) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="remotecontrol")
+    from . import __version__
+    p.add_argument("--version", action="version", version=f"remotecontrol {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     h = sub.add_parser("host", help="run the laptop agent")
