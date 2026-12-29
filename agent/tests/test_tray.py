@@ -1,6 +1,7 @@
 """Host tray state mapping (#57) and host pause."""
 from __future__ import annotations
 
+from remotecontrol import __version__
 from remotecontrol.host import Host, HostConfig
 from remotecontrol.injector import RecordingInjector
 from remotecontrol.tray import (
@@ -31,12 +32,13 @@ def test_state_to_icon_mapping():
     assert icon_for_state("unknown") == ICON_RUNNING
 
 
-def test_tooltips():
-    assert tooltip_for_state("running") == "RemoteControl: running"
-    assert tooltip_for_state("stopped") == "RemoteControl: stopped"
-    assert tooltip_for_state("paused") == "RemoteControl: paused"
-    assert tooltip_for_state("connected", 1) == "RemoteControl: connected (1 client)"
-    assert tooltip_for_state("connected", 2) == "RemoteControl: connected (2 clients)"
+def test_tooltips_include_version_and_state():
+    prefix = f"RemoteControl {__version__}: "
+    assert tooltip_for_state("running") == prefix + "running"
+    assert tooltip_for_state("stopped") == prefix + "stopped"
+    assert tooltip_for_state("paused") == prefix + "paused"
+    assert tooltip_for_state("connected", 1) == prefix + "connected (1 client)"
+    assert tooltip_for_state("connected", 2) == prefix + "connected (2 clients)"
 
 
 def test_host_state_from_host_object():
