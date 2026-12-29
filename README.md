@@ -397,6 +397,8 @@ Report a security issue privately as described in [SECURITY.md](SECURITY.md).
 - [Testing](docs/TESTING.md)
 - [Changelog](CHANGELOG.md)
 - [Wake-on-LAN plan](docs/WAKE_PLAN.md)
+- [Frequently asked questions](docs/FAQ.md)
+- [Roadmap](docs/ROADMAP.md)
 
 ## Contributing
 
