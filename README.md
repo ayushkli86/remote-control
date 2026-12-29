@@ -28,6 +28,11 @@ local network or Tailscale.
 - **Wake laptop:** start the host from the phone with an encrypted wake request
   (LAN or Tailscale). An optional LAN wake-up packet can wake the laptop from
   sleep or hibernate.
+- **Keyboard controls:** send Ctrl, Alt, Shift and Windows modifier keys, plus
+  the F1–F12 function keys, from the phone.
+- **Clipboard text:** copy text in either direction between the phone and laptop.
+- **Power menu:** lock, sign out, sleep or restart the laptop with a confirmation.
+- **Monitor picker:** choose which connected laptop display to share.
 - **Clean screen:** the controls and stats overlay hide after 4 seconds. Swipe
   up from the bottom edge, or double-tap the black strip beside the video, to
   show or hide them.
@@ -368,8 +373,12 @@ Details and limits: [docs/TESTING.md](docs/TESTING.md).
   (`FLAG_SECURE`). Debug builds skip this flag so testers can take screenshots.
   The app has Android backup and cleartext traffic turned off, and stores
   pairing details with a key held in the Android Keystore.
-- Known limits: no forward secrecy, no PAKE, and relay control messages are
-  unauthenticated (payloads stay end-to-end encrypted).
+- Relay rooms are bound to the pairing key: every relay control message
+  carries an HMAC proof made with a key derived from the pairing key. A
+  stranger who knows the room code cannot claim the room or join it, and data
+  from unpaired addresses is dropped.
+- Known limits: no forward secrecy and no PAKE (payloads stay end-to-end
+  encrypted).
 
 Report a security issue privately as described in [SECURITY.md](SECURITY.md).
 
@@ -393,6 +402,8 @@ Report a security issue privately as described in [SECURITY.md](SECURITY.md).
 - [Testing](docs/TESTING.md)
 - [Changelog](CHANGELOG.md)
 - [Wake-on-LAN plan](docs/WAKE_PLAN.md)
+- [Frequently asked questions](docs/FAQ.md)
+- [Roadmap](docs/ROADMAP.md)
 
 ## Contributing
 
