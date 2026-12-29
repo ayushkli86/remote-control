@@ -28,6 +28,11 @@ local network or Tailscale.
 - **Wake laptop:** start the host from the phone with an encrypted wake request
   (LAN or Tailscale). An optional LAN wake-up packet can wake the laptop from
   sleep or hibernate.
+- **Keyboard controls:** send Ctrl, Alt, Shift and Windows modifier keys, plus
+  the F1–F12 function keys, from the phone.
+- **Clipboard text:** copy text in either direction between the phone and laptop.
+- **Power menu:** lock, sign out, sleep or restart the laptop with a confirmation.
+- **Monitor picker:** choose which connected laptop display to share.
 - **Clean screen:** the controls and stats overlay hide after 4 seconds. Swipe
   up from the bottom edge, or double-tap the black strip beside the video, to
   show or hide them.
